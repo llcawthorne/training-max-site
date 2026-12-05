@@ -1,12 +1,13 @@
 {{ define "main" }}
-{{- $hasScreenshots := gt (len site.Params.screenshots) 0 -}}
+{{- $screenshots := first 3 site.Params.screenshots -}}
+{{- $hasScreenshots := gt (len $screenshots) 0 -}}
 
 <!-- Hero -->
-<section class="mx-auto max-w-6xl px-6 pt-12 pb-16 sm:px-10 sm:pt-18 sm:pb-20">
+<section class="mx-auto max-w-6xl px-6 pt-12 pb-16 sm:px-10 sm:pt-18 sm:pb-20" aria-labelledby="hero-title">
   <div class="mx-auto max-w-3xl text-center">
     <div class="flex flex-wrap items-center justify-center gap-3">
-      {{- with site.Params.appIcon }}
-      <img src="{{ . | relURL }}" alt="{{ site.Title }} app icon" width="60" height="60" class="h-15 w-15 rounded-icon border border-line bg-iron shadow-sm">
+      {{- with (site.Params.appIconUI | default site.Params.appIcon) }}
+      <img src="{{ . | relURL }}" alt="{{ site.Title }} app icon" width="60" height="60" decoding="async" class="h-15 w-15 rounded-icon border border-line bg-iron shadow-sm">
       {{- end }}
       <div class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 font-mono text-xs font-medium tracking-wide text-muted">
         <span class="h-2 w-2 rounded-full bg-cyan-gauge" aria-hidden="true"></span>
@@ -24,24 +25,26 @@
       <span>95%</span>
     </div>
 
-    <h1 class="mt-4 text-4xl leading-[1.08] font-bold tracking-tight sm:text-5xl">
+    <h1 id="hero-title" class="mt-4 text-4xl leading-[1.08] font-bold tracking-tight text-balance sm:text-5xl">
       Percentage-based strength cycles &amp; HR-guided running.
     </h1>
 
-    <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+    <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-pretty text-muted sm:text-lg">
       One-tap Apple Watch lifting and Zone 2 / Tempo running, visual barbell plate loading, and a native Mac companion — synced privately via iCloud with zero accounts or social clutter.
     </p>
 
     <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
       {{- if site.Params.appStoreURL }}
-      <a href="{{ site.Params.appStoreURL }}" class="inline-flex items-center gap-3 rounded-icon bg-cobalt px-5 py-3 text-sm font-semibold text-chalk transition-colors hover:bg-cobalt-hover">
         {{- if site.Params.appStoreBadge }}
-        <img src="{{ site.Params.appStoreBadge | relURL }}" alt="Download on the App Store" class="h-11 w-auto">
+        <a href="{{ site.Params.appStoreURL }}" rel="noopener noreferrer" class="inline-block transition-opacity hover:opacity-90">
+          <img src="{{ site.Params.appStoreBadge | relURL }}" alt="Download on the App Store" decoding="async" class="h-12 w-auto">
+        </a>
         {{- else }}
-        <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.67-.81 1.12-1.94.99-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.96 1.07.08 2.16-.52 2.83-1.33"/></svg>
-        <span>Download on the App Store</span>
+        <a href="{{ site.Params.appStoreURL }}" rel="noopener noreferrer" class="inline-flex items-center gap-3 rounded-icon bg-cobalt px-5 py-3 text-sm font-semibold text-chalk transition-colors hover:bg-cobalt-hover">
+          <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.67-.81 1.12-1.94.99-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.96 1.07.08 2.16-.52 2.83-1.33"/></svg>
+          <span>Download on the App Store</span>
+        </a>
         {{- end }}
-      </a>
       {{- else }}
       <div class="inline-flex items-center gap-3 rounded-icon border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink">
         <svg class="h-5 w-5 fill-current text-cobalt" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.67-.81 1.12-1.94.99-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.96 1.07.08 2.16-.52 2.83-1.33"/></svg>
@@ -52,13 +55,13 @@
     </div>
   </div>
 
-  <!-- Multi-Device Showcase (Screenshots or Forged-Iron Instrument Console) -->
+  <!-- Multi-Device Showcase (populate params.screenshots in hugo.toml for iPhone, Watch & Mac screenshots) -->
   <div class="mt-12">
     {{- if $hasScreenshots }}
-    <div class="grid gap-5 {{ if eq (len site.Params.screenshots) 1 }}max-w-2xl mx-auto{{ else if eq (len site.Params.screenshots) 2 }}md:grid-cols-2{{ else }}md:grid-cols-3{{ end }}">
-      {{- range first 3 site.Params.screenshots }}
+    <div class="grid gap-5 {{ if eq (len $screenshots) 1 }}mx-auto max-w-2xl{{ else if eq (len $screenshots) 2 }}md:grid-cols-2{{ else }}md:grid-cols-3{{ end }}">
+      {{- range $screenshots }}
       <figure class="overflow-hidden rounded-panel border border-line bg-surface p-2 shadow-sm">
-        <img src="{{ .src | relURL }}" alt="{{ .alt }}" class="w-full rounded-icon object-cover">
+        <img src="{{ .src | relURL }}" alt="{{ .alt }}" loading="lazy" decoding="async" class="w-full rounded-icon object-cover">
       </figure>
       {{- end }}
     </div>
@@ -136,8 +139,9 @@
         </div>
       </div>
 
-      <p class="mt-4 text-right font-mono text-[11px] text-[#94a3b8]">
-        Add iPhone, Watch, and Mac screenshots to <code class="text-chalk">static/images/</code> and list them in <code class="text-chalk">hugo.toml</code> to replace this preview.
+      <p class="mt-4 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#94a3b8]">
+        <span>Lifting Only · Running Only · Hybrid modes</span>
+        <span>Offline Apple Watch logging · Lock Screen Live Activities</span>
       </p>
     </div>
     {{- end }}
@@ -145,11 +149,11 @@
 </section>
 
 <!-- Feature Highlights -->
-<section class="border-t border-line bg-surface/60">
+<section class="border-t border-line bg-surface/60" aria-labelledby="features-title">
   <div class="mx-auto max-w-6xl px-6 py-16 sm:px-10 sm:py-20">
     <div class="max-w-2xl">
       <p class="font-mono text-xs font-semibold tracking-wider text-accent uppercase">Engineered for Lifters &amp; Hybrid Athletes</p>
-      <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+      <h2 id="features-title" class="mt-2 text-2xl font-bold tracking-tight text-balance sm:text-3xl">
         Real programming, zero friction on the platform.
       </h2>
     </div>
@@ -203,13 +207,13 @@
 </section>
 
 <!-- Transparent Pricing Strip -->
-<section class="border-t border-line">
+<section class="border-t border-line" aria-labelledby="pricing-title">
   <div class="mx-auto max-w-6xl px-6 py-14 sm:px-10 sm:py-16">
     <div class="rounded-panel border border-line bg-surface p-6 sm:p-8">
       <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
         <div class="lg:col-span-5">
           <p class="font-mono text-xs font-semibold tracking-wider text-accent uppercase">Simple, Honest Pricing</p>
-          <h2 class="mt-2 text-2xl font-bold tracking-tight">2-week free trial. All 3 platforms included.</h2>
+          <h2 id="pricing-title" class="mt-2 text-2xl font-bold tracking-tight text-balance">2-week free trial. All 3 platforms included.</h2>
           <p class="mt-2 text-sm leading-relaxed text-muted">
             One unlock covers iPhone, Apple Watch, and Mac with Family Sharing. Your workout history, charts, summaries, and CSV/JSON exports remain accessible forever.
           </p>

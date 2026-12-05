@@ -14,7 +14,7 @@ Training Max operates with **zero developer servers, zero user accounts, zero
 third-party analytics, zero tracking SDKs, and zero ads**. The developer cannot
 view, access, or sell your training data.
 
-## Private On-Device &amp; Personal iCloud Storage
+## Private On-Device & Personal iCloud Storage
 
 Your strength cycles, Training Maxes, lifting logs, cardio sessions, and
 preferences are stored locally on your devices and synced solely through your
@@ -31,7 +31,7 @@ With your permission, Training Max:
 
 HealthKit data is **never sold, shared with third parties, or used for
 advertising, marketing, or data mining**. You can adjust or revoke permissions
-anytime in iOS **Settings → Health → Data Access &amp; Devices → Training Max**.
+anytime in iOS **Settings → Health → Data Access & Devices → Training Max**.
 
 ## Location (Outdoor Cardio Only)
 
@@ -39,7 +39,7 @@ Location is accessed **only during active outdoor cardio workouts** on Apple
 Watch to record distance, pace, mile splits, and GPS routes saved locally on
 your device and to Apple Health.
 
-## Calendar &amp; Reminders (Optional)
+## Calendar & Reminders (Optional)
 
 If you enable scheduling, Training Max writes your planned workout days to your
 local Apple Calendar or Reminders. Nothing is sent to external servers.
@@ -51,13 +51,13 @@ Strava API credentials, completed workouts (including TCX GPS and heart-rate
 routes) are sent directly from your device to Strava via OAuth 2.0 (PKCE), with
 tokens stored securely in Apple Keychain.
 
-## Subscriptions &amp; Billing
+## Subscriptions & Billing
 
 All free trials, Yearly Pro subscriptions, and Lifetime Unlock purchases are
 processed directly by Apple via StoreKit. We never see or store your payment
 details.
 
-## Data Export &amp; Ownership
+## Data Export & Ownership
 
 You can export your training history anytime as structured AI Coach JSON, CSV,
 or 1-tap clipboard summaries—and your history, charts, summaries, and exports

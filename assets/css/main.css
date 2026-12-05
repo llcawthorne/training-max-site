@@ -81,6 +81,7 @@
 
   .prose-copy > h2 {
     margin-block-start: 2.25rem;
+    scroll-margin-top: 5rem;
     color: var(--color-ink);
     font-size: 1.5rem;
     font-weight: 600;
