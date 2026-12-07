@@ -63,6 +63,13 @@ You can export your training history anytime as structured JSON, CSV, or 1-tap
 clipboard summaries—and your history, charts, summaries, and exports remain
 accessible forever.
 
+## Optional Support Emails
+
+Contacting support is optional. If you email
+[training-max@cawthorne.dev](mailto:training-max@cawthorne.dev), your email
+address and message are used solely to respond to your support request or
+feedback, and are never sold or used for marketing.
+
 ## Contact
 
 If you have questions about this Privacy Policy, email
