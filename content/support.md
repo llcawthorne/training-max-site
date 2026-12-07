@@ -42,8 +42,11 @@ JSON** or **CSV**. You can also import existing **Strong** CSV history.
 
 All 2-week free trials, Yearly Pro plans (`$9.99/year`), and Lifetime unlocks
 (`$24.99` one-time) are handled by Apple through the App Store across iPhone,
-Apple Watch, and Mac, with Family Sharing supported. Manage or cancel anytime
-in **Settings → [Your Name] → Subscriptions**.
+Apple Watch, and Mac, with Family Sharing supported. Yearly Pro's 2-week free
+trial **automatically renews at `$9.99/year`** unless canceled at least 24 hours
+before the trial ends (and renews yearly unless canceled before the billing
+period ends). Manage or cancel anytime in **Settings → [Your Name] →
+Subscriptions**.
 
 ## Attribution
 
